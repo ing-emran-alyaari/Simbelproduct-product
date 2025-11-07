@@ -1,0 +1,48 @@
+﻿@model Product
+@* @model AddProductViewModl *@
+
+<div>
+    <form asp-action="Update" method="post" class="" enctype="multipart/form-data">
+ 
+    <label asp-for="Id" hidden> </label>
+        <input readonly asp-for="Id" class="form-control" hidden />
+
+    <label asp-for="Name"> </label>
+    <input asp-for="Name"  class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+        <br />
+   
+    <div>
+    <label asp-for="Praice">praic</label>
+    <input asp-for="Praice" class="form-control" />
+        <span asp-validation-for="Praice" class="text-danger"> </span>
+        </div>
+        <br />
+        @* <input type="hidden"  asp-for="Path" class="form-control" />
+        <div>
+            <label>Current Image</label>
+            <img src="@Model.Path " height="50" width="50" />
+        </div>
+
+        <div>
+            <label asp-for="File"></label>
+            <input type="file" asp-for="File" class="form-control" />
+            <span asp-validation-for="File"  class="text-danger"> </span>
+        </div> *@
+
+
+       
+            <div>
+            <input type="submit"  value="Seve" name="seve" class="btn btn-primary" />
+            </div>
+   
+
+
+</form>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScript");
+    }
+
+}

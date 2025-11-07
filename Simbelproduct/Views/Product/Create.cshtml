@@ -1,0 +1,42 @@
+﻿@model AddProductViewModl
+<div>
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+
+        <div>
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+            <br />
+        </div>
+        <div>
+            <label asp-for="Praice"></label>
+            <input asp-for="Praice" class="form-control" />
+            <span asp-validation-for="Praice" class="text-danger"> </span>
+        </div>
+        <br />
+        <div>
+            <label asp-for="Files"></label>
+            <input type="file" asp-for="Files" class="form-control" value="0" multiple />
+            <span asp-validation-for="Files" class="text-danger"> </span>
+        </div>
+        <div>
+            
+            <label asp-for="CategoryId"></label>
+            <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.Categores"></select>
+            <span asp-validation-for="CategoryId" class="text-danger"> </span>
+        </div>
+        <br />
+
+        <br />
+        <div>
+            <input type="submit" name="Seve" value="Seve" class="btn btn-primary" />
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScript");
+    }
+
+}

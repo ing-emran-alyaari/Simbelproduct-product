@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Category>
+@inject IProductService _productService;
+@{
+     
+    ViewBag.Title = "product List"; 
+}
+@* <div><h1>@TempData.Peek("userId")</h1></div>
+<div><h1>@TempData["ouserName"]</h1></div> *@
+
+<h1 class="text-center">@_productService.GetTitel()</h1>
+@foreach(var category in Model)
+{
+    
+    <h1>@category.Name</h1>
+    <div class="row">
+    @foreach (var products in category.products)
+    {
+
+            <div class="card col-lg-2  col-md-2 col-sm-12 " >
+                <div class="card-header">
+                    @products.Name
+                </div>
+                <div class="card-body">
+                    @* <img src="@products.Path" alt="no image" height="50" width="50" /> *@
+
+                    @products.Praice
+                </div>
+                <div class="card-footer">
+                     <a asp-action="Detals" asp-controller="Product" asp-route-id="@products.Id" class="btn btn-info ">Detals</a> 
+             
+                </div>
+            </div>
+    }
+      </div>
+}
+<html>
+<head>
+    <title>
+          @ViewData["Titel"];
+    </title>
+</head>
+<body>
+
+    <h1>
+
+
+    </h1>
+    <div class="text-center">
+        <h1 class="display-4">Welcome @ViewBag.name</h1>
+
+    </div>
+</body>
+</html>

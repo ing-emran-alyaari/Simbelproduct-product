@@ -1,0 +1,19 @@
+﻿@model Product
+
+<div class="card">
+    <h5 class="card-header">Do you whant delete this product</h5>
+    <div class="card-body">
+        <h5 class="card-title">@Model.Id</h5>
+        <h5 class="card-title">@Model.Name</h5>
+        <h5 class="card-title">@Model.Praice</h5>
+       
+       
+    </div>
+    <div class="card-footer">
+
+        <form asp-action="Delete" asp-route-id ="@Model.Id" method="post"  >
+            <input type="submit" value="Delete" class="btn btn-danger" />
+            <a asp-action="Index" class="btn btn-primary ">Back To Liste</a>
+        </form>
+    </div>
+</div>
