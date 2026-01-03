@@ -9,7 +9,8 @@ namespace Simbelproduct.Services.Interfaces
         public Task<string> AddProduct(Product product , List<IFormFile>? files);
         public Task<string> UpdateProduct(Product product);
         public Task<string> DeleteProduct(Product product);
-        public Task<bool> IsProductNameExistAsync(string productName , int productPraic);
+        public Task<bool> IsProductNameArNameEnExistAsync(string NameAr, string NameEn, int productPraic);
+        
         public string GetTitel();
         
 

@@ -10,22 +10,22 @@
 <h1 class="text-center">@_productService.GetTitel()</h1>
 @foreach(var category in Model)
 {
-    
-    <h1>@category.Name</h1>
+
+    <h1>@category.Localize(category.NameAr, category.NameEn)</h1>
     <div class="row">
     @foreach (var products in category.products)
     {
 
             <div class="card col-lg-2  col-md-2 col-sm-12 " >
                 <div class="card-header">
-                    @products.Name
+                    @products.Localize(products.NameAr,products.NameEn)
                 </div>
                 <div class="card-body">
                     @* <img src="@products.Path" alt="no image" height="50" width="50" /> *@
 
                     @products.Praice
                 </div>
-                <div class="card-footer">
+                <div class="ca rd-footer">
                      <a asp-action="Detals" asp-controller="Product" asp-route-id="@products.Id" class="btn btn-info ">Detals</a> 
              
                 </div>

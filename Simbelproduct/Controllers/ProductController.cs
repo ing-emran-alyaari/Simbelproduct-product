@@ -2,39 +2,51 @@
 using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Localization;
+using Simbelproduct.Helpers;
 using Simbelproduct.Models;
+using Simbelproduct.Resources;
 using Simbelproduct.Services.Implementations;
 using Simbelproduct.Services.Interfaces;
 using Simbelproduct.ViewModels;
+
+
+
+   
 
 namespace Simbelproduct.Controllers
 {
     public class ProductController : Controller
     {
+        private readonly IStringLocalizer<SharedResource> _localizer;
         private readonly IProductService _productService;
         private readonly IFileService _fileService;
         private readonly ICategoryService _categoryService;
         private readonly IMapper _mapper;
-        public ProductController(IProductService productService, IFileService fileService, ICategoryService categoryService, IMapper mapper)
+        public ProductController(IProductService productService, 
+            IFileService fileService, 
+            ICategoryService categoryService, 
+            IMapper mapper, IStringLocalizer<SharedResource> localizer)
         {
 
             _productService = productService;
             _fileService = fileService;
             _categoryService = categoryService;
             _mapper = mapper;
+            _localizer = localizer;
         }
 
         //Attrebut Routting
         public async Task<IActionResult> Index()
         {
-
             //var userName= Request.Cookies["UserName"];
             //ViewBag.UserNames = userName;
-
+            
             var Products = await _productService.GetProducts();
-            return View(Products);
+            var result=_mapper.Map<List<GetProductListViewModel>>(Products);
+            ViewBag.count=result.Count;
+            return View(result);
         }
-
         [HttpGet]
         public async Task<IActionResult> Detals(int id)
         {
@@ -42,11 +54,15 @@ namespace Simbelproduct.Controllers
             return View(product);
         }
 
-
         [HttpGet]
         public async Task<IActionResult> Create()
         {
-            ViewData["Categores"] = new SelectList(await _categoryService.GetCategoriesAsync(), "Id", "Name");
+           
+            var Category = await _categoryService.GetCategoriesAsync(); 
+            var result = _mapper.Map<List<GetCategoryViewModel>>(Category);
+               
+            ViewBag.count=result.Count;
+            ViewData["Categores"] = new SelectList(result, "Id", "Name"); ;
             return View();
         }
 
@@ -67,12 +83,8 @@ namespace Simbelproduct.Controllers
                         TempData["Failed"] = result;
                         return View(model);
                     }
-
                     TempData["success"] = "Create successfully";
-
-
                     return RedirectToAction(nameof(Index));
-
                 }
 
                 ViewData["Categores"] = new SelectList(await _categoryService.GetCategoriesAsync(), "Id", "Name");
@@ -125,7 +137,7 @@ namespace Simbelproduct.Controllers
 
                     //model.Path = path;
                     await _productService.UpdateProduct(model);
-
+                    TempData["success"] = "Updated successfully";
                     return RedirectToAction(nameof(Index));
 
                 }
@@ -159,6 +171,7 @@ namespace Simbelproduct.Controllers
 
                 await _productService.DeleteProduct(product);
                 _fileService.DeletePhysicalFile(path);
+                TempData["success"] = "Deleted successfully";
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception)
@@ -167,15 +180,16 @@ namespace Simbelproduct.Controllers
             }
         }
         [HttpPost]
-        public async Task<IActionResult> IsProductNameExist(string name, int praice)
+        public async Task<IActionResult> IsProductNameEnNameArPraiceExist(string nameAr,string nameEn,  int praice )
         {
-            var result = await _productService.IsProductNameExistAsync(name, praice);
+            var result = await _productService.IsProductNameArNameEnExistAsync( nameAr,nameEn, praice);
             if (result)
                 return Json(false);
             return Json(true);
 
 
         }
+       
 
     }
 }

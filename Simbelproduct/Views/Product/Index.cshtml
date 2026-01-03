@@ -1,54 +1,58 @@
-﻿@model IEnumerable<Product> 
-<h1>@ViewBag.UserNames </h1>
-@* <div class="container"> 
-    <div><h1>@TempData["ouserName"]</h1></div>
-    <h1>@TempData.Peek("userId")</h1> *@
-    <partial name="_Notifications"></partial>
-<h5 class="text-xl-center text- border-5 container "></h5>
-   <h5> <a asp-action="Create" asp-controller="Product" class="btn btn-primary ">Add new product</a></h5>
-    <table class="table  table-striped  ">
+﻿
+@inject IStringLocalizer<SharedResource> _sharedResource;
+@model IEnumerable<GetProductListViewModel>
 
-            <thead>
-                <tr>
-        <td><h5>ID</h5> </td>
-        <td><h5>الاسم</h5> </td>
-        <td><h5>السعر</h5></td>
-        <td><h5>Image</h5></td>
-         <td><h5>Detals</h5> </td>
-        <td><h5>Edite</h5> </td>
-        <td><h5>Delet</h5> </td>
-        </tr>
+
+@{
+    var Localizer = (IStringLocalizer?)ViewData["Localizer"];
+}
+
+<div class="container">
+   
+    <partial name="_Notifications"></partial>
+    <h5 class="text-xl-center text- border-5 container "></h5>
+    <h5> <a asp-action="Create" asp-controller="Product" class="btn btn-primary "> @_sharedResource[SharedResourceKeys.AddNewProduct]</a></h5>
+    <table class="table  table-striped  ">
+        <thead>
+            <tr>
+                <th>
+                    @_sharedResource[SharedResourceKeys.Product_Id]
+                </th>
+                <th>
+                    @_sharedResource[SharedResourceKeys.Product_Name]
+                </th>
+                
+                <th>
+                    @_sharedResource[SharedResourceKeys.Product_Price]
+                </th>
+
+            </tr>
         </thead>
-        @foreach(var itme in Model)
+        @foreach (var itme in Model)
         {
             <tbody>
-            <tr>     
+                <tr>
+                    <td> @Html.DisplayFor(modelItme => itme.Id)</td>
                    
-                <td> @Html.DisplayFor(modelItme => itme.Id )</td>
-                <td> @Html.DisplayFor(modelItme => itme.Name )</td>
-                <td> @Html.DisplayFor(modelItme => itme.Praice )</td>
-
-                @* <td> @itme.Name  </td>
+                    <td> @Html.DisplayFor(modelItme => itme.Name)</td>
+                    <td> @Html.DisplayFor(modelItme => itme.Praice)</td>
+                    @* <td> @itme.Name  </td>
                 <td> @itme.Praice</td> *@
-
-                @* <td> <img  src="@itme.Path" alt="no image" height="50" width="50"  /></td> *@
-              
+                    @* <td> <img  src="@itme.Path" alt="no image" height="50" width="50"  /></td> *@
 
                     <td><a asp-action="Detals" asp-controller="Product" asp-route-id="@itme.Id" class="btn btn-info ">Detals</a> </td>
-
 
                     <td><a asp-action="Update" asp-controller="Product" asp-route-id="@itme.Id" class="btn btn-primary ">Update</a> </td>
 
                     <td><a asp-action="Delete" asp-controller="Product" asp-route-id="@itme.Id" class="btn btn-danger ">Delete</a> </td>
-                           
                 </tr>
             </tbody>
         }
 
     </table>
 </div>
-     
 
-    
-   
+
+
+
 

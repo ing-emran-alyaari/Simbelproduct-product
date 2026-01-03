@@ -10,6 +10,6 @@ namespace Simbelproduct.Services.Interfaces
     public interface ICategoryService
     {
 
-        public Task<List<Category>> GetCategoriesAsync();
+        public Task<List<Category?>> GetCategoriesAsync();
     }
 }
