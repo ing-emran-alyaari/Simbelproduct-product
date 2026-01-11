@@ -8,14 +8,10 @@ namespace Simbelproduct.Mapping
     {
         public ProductProfile() {
 
-            CreateMap<AddProductViewModl, Product>();
-
-            CreateMap<Product, GetProductListViewModel>()
-            .ForMember(des => des.Name, opt => opt.MapFrom(src => src.Localize(src.NameAr, src.NameEn)));
-
-           
+            CreateMap<AddProductViewModl, Product>()
+            //.ForMember(des => des.ProductsImagescs, opt => opt.MapFrom(src => src.Name))
             //.ForMember(des => des.Praice, opt => opt.MapFrom(src => src.Name))
-            
+            ;
         
         }
 

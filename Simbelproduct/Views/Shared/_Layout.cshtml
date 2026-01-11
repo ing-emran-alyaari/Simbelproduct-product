@@ -7,7 +7,7 @@
     <link href="~/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
     <link href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet" />
 </head>
-<body dir="@(CultulreHelper.IsRightToLeft()?"rtl":"ltr")" >
+<body >
 
     <div class="container " >
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
@@ -51,16 +51,6 @@
 
                         </li>
                     </ul>
-                    @* <form asp-controller="Culture" asp-action="SetCulture" method="post">
-                        <select name="culture" onchange="this.form.submit()">
-                            <option value="en">English</option>
-                            <option value="ar">العربية</option>
-                        </select>
-                    </form> *@
-                    <div class="col-md-3 text-right">
-                        @await Html.PartialAsync("_SelectLanguagePartial")
-                    </div>
-
                     <form class="d-flex" role="search">
                         <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
                         <button class="btn btn-outline-success" type="submit">Search</button>

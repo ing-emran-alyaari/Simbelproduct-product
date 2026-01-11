@@ -3,7 +3,6 @@ using Simbelproduct.Data;
 using Simbelproduct.Models;
 using Simbelproduct.Services.Interfaces;
 using System.Threading.Tasks;
-using static Azure.Core.HttpHeader;
 namespace Simbelproduct.Services.Implementations
 {
     public class ProductService : IProductService
@@ -41,7 +40,6 @@ namespace Simbelproduct.Services.Implementations
        
         ////////////////////////////////////////////////////////
 
-
         public async Task<string> AddProduct(Product product, List<IFormFile>? files)
         {
             var PathList = new List<string>();
@@ -67,7 +65,9 @@ namespace Simbelproduct.Services.Implementations
                     }
                         PathList.Add(path);
                     }
+                
 
+                
                 var productImages=new List<ProductImagescs>();
                 foreach (var path in PathList)
                 {
@@ -77,11 +77,14 @@ namespace Simbelproduct.Services.Implementations
                         productImage.ProductId = product.Id;
                         productImages.Add(productImage);
                     }
-                }  
+                    
+                }
+                   
                     _context.ProductsImagescs.AddRange(productImages);
                 await _context.SaveChangesAsync();
                     //transaction
-
+                   
+                     
                 }
                 await trans.CommitAsync();
                 return "success";
@@ -121,6 +124,7 @@ namespace Simbelproduct.Services.Implementations
             catch (Exception ex) {
                 return ex.Message + "--" + ex.InnerException;
             }
+           
 
         }
 
@@ -132,8 +136,7 @@ namespace Simbelproduct.Services.Implementations
          {  var model =await GetProductById(product.Id);
              if (model !=null)
              {
-                model.NameAr = product.NameAr;
-                model.NameEn = product.NameEn;
+                model.Name = product.Name;
                 model.Praice = product.Praice;
                //model.Path = product.Path; 
                 _context.Product.Update(model);
@@ -149,19 +152,25 @@ namespace Simbelproduct.Services.Implementations
             
         }
 
+        public async Task<bool> IsProductNameExistAsync(string productName , int productPraic)
+        {
+
+return await _context.Product.AnyAsync(x => x.Name == productName || x.Praice== productPraic);
+           
+        }
+
         public string GetTitel()
         {
             return "Home Title";
         }
 
-        public async Task<bool> IsProductNameArNameEnExistAsync(string NameAr, string NameEn, int productPraic)
-        {
-            return await _context.Product.AnyAsync(x => x.NameAr == NameAr || x.NameEn == NameEn || x.Praice == productPraic);
-        }
 
 
 
         #endregion
+
+
+
 
     }
 }

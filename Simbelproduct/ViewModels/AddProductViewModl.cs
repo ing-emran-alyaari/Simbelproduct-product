@@ -1,25 +1,20 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Simbelproduct.Helpers;
 using Simbelproduct.Models;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Simbelproduct.ViewModels
 {
-    public class AddProductViewModl : LocalizableEntity
+    public class AddProductViewModl
     {
        
 
-        [Required(ErrorMessage = "NameEnIsRequired") ]
-        [Remote("IsProductNameEnNameArPraiceExist", "Product", HttpMethod = "Post", ErrorMessage = "NameEnIsAlreadyExist")]
-        public required string NameEn { get; set; }
+        [Required]
+        [Remote("IsProductNameExist", "Product", HttpMethod = "Post", ErrorMessage = "Name is already Exist")]
+        public required string Name { get; set; }
 
-        [Required(ErrorMessage = "NameArIsRequired") ]
-        [Remote("IsProductNameEnNameArPraiceExist", "Product", HttpMethod = "Post", ErrorMessage = "NameArIsAlreadyExist")]
-        public required string NameAr { get; set; }
-        [Required(ErrorMessage = "PraiceIsRequired")]
-        [Range(1, double.MaxValue, ErrorMessage = "RingPraice")]
-        //[Remote("IsProductNameEnNameArPraiceExist", "Product", HttpMethod = "Post", ErrorMessage = "praice is already Exist")]
+        [Range(1, double.MaxValue, ErrorMessage = "Min valiu is 1 and max value is 50000 ")]
+        //[Remote("IsProductNameExist", "Product", HttpMethod = "Post", ErrorMessage = "praice is already Exist")]
         public int Praice { get; set; }
         [NotMapped]
         public List<IFormFile>? Files { get; set; }

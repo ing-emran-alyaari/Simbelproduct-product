@@ -15,11 +15,13 @@ namespace Simbelproduct.Services.Implementations
             _context = context;
         }
 
+
+
         public async Task<List<Category>> GetCategoriesAsync()
         {
-            
             return await _context.Category.ToListAsync();
         }
+
 
     }
 }

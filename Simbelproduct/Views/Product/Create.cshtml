@@ -1,35 +1,27 @@
 ﻿@model AddProductViewModl
-@inject IStringLocalizer<SharedResource> _sharedResource;
+<div>
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
 
-<div class=" col-md-8 text-right">
-    <form asp-action="Create" method="post" enctype="multipart/form-data" >
-        <br />
         <div>
-            <label asp-for="NameAr">@_sharedResource[SharedResourceKeys.Product_NameAr]<span class="text-danger">*</span>  </label>
-            <input asp-for="NameAr" class="form-control" />
-            <span asp-validation-for="NameAr" class="text-danger"></span>
-            <br />  <br />
-            </div>
-        <div>
-            <label asp-for="NameEn">@_sharedResource[SharedResourceKeys.Product_NameEn]<span class="text-danger">*</span> </label>
-            <input asp-for="NameEn" class="form-control" />
-            <span asp-validation-for="NameEn" class="text-danger"></span>
-            <br />  <br />
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+            <br />
         </div>
         <div>
-            <label asp-for="Praice">@_sharedResource[SharedResourceKeys.Product_Price]<span class="text-danger">*</span> </label>
+            <label asp-for="Praice"></label>
             <input asp-for="Praice" class="form-control" />
             <span asp-validation-for="Praice" class="text-danger"> </span>
         </div>
-        <br />  <br />
+        <br />
         <div>
-            <label asp-for="Files">@_sharedResource[SharedResourceKeys.SelectImage]</label>
-            <input type="file" asp-for="Files"  class="form-control" value="0" multiple />
+            <label asp-for="Files"></label>
+            <input type="file" asp-for="Files" class="form-control" value="0" multiple />
             <span asp-validation-for="Files" class="text-danger"> </span>
         </div>
-        <div  class="col-md-3 text-right">
+        <div>
             
-            <label asp-for="CategoryId">@_sharedResource[SharedResourceKeys.Category]</label>
+            <label asp-for="CategoryId"></label>
             <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.Categores"></select>
             <span asp-validation-for="CategoryId" class="text-danger"> </span>
         </div>
@@ -39,9 +31,8 @@
         <div>
             <input type="submit" name="Seve" value="Seve" class="btn btn-primary" />
         </div>
-   
     </form>
- </div>
+</div>
 
 @section Scripts {
     @{
